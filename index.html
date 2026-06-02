@@ -7,53 +7,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --space:#07091a;
-  --space2:#0d1130;
-  --space3:#131840;
-  --purple:#b06cff;
-  --purple-glow:rgba(176,108,255,0.35);
-  --cyan:#00e5ff;
-  --cyan-glow:rgba(0,229,255,0.3);
-  --green:#39ff7a;
-  --green-glow:rgba(57,255,122,0.3);
-  --amber:#ffb300;
-  --amber-glow:rgba(255,179,0,0.3);
-  --red:#ff4e6a;
-  --text:#e8eeff;
-  --muted:#7a85b0;
-  --border:rgba(255,255,255,0.08);
+  --space:#07091a;--space2:#0d1130;--space3:#131840;
+  --purple:#b06cff;--purple-glow:rgba(176,108,255,0.35);
+  --cyan:#00e5ff;--cyan-glow:rgba(0,229,255,0.3);
+  --green:#39ff7a;--green-glow:rgba(57,255,122,0.3);
+  --amber:#ffb300;--amber-glow:rgba(255,179,0,0.3);
+  --red:#ff4e6a;--red-glow:rgba(255,78,106,0.3);
+  --text:#e8eeff;--muted:#7a85b0;--border:rgba(255,255,255,0.08);
   --radius:14px;
 }
-
-body{
-  font-family:'Exo 2',sans-serif;
-  background:var(--space);
-  color:var(--text);
-  min-height:100vh;
-  overflow-x:hidden;
-}
-
-/* Stars background */
-body::before{
-  content:'';
-  position:fixed;inset:0;
-  background:
-    radial-gradient(ellipse at 20% 50%, rgba(80,0,160,0.15) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(0,100,200,0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 60% 80%, rgba(0,160,120,0.08) 0%, transparent 50%);
-  pointer-events:none;
-  z-index:0;
-}
-
+body{font-family:'Exo 2',sans-serif;background:var(--space);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(80,0,160,0.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(0,100,200,0.12) 0%,transparent 50%),radial-gradient(ellipse at 60% 80%,rgba(0,160,120,0.08) 0%,transparent 50%);pointer-events:none;z-index:0;}
 .stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
 .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--dur,3s) ease-in-out infinite var(--delay,0s);}
 @keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
-
 .wrap{position:relative;z-index:1;padding:1rem;max-width:600px;margin:0 auto;}
-
-/* ── SCREENS ── */
 #setup-screen,#game-screen,#done-screen{display:none;}
 #setup-screen.active,#game-screen.active,#done-screen.active{display:block;}
 
@@ -62,284 +31,141 @@ body::before{
 .mission-logo .pre{font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.25em;color:var(--cyan);text-transform:uppercase;margin-bottom:0.4rem;}
 .mission-logo h1{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;}
 .mission-logo .sub{font-size:0.85rem;color:var(--muted);margin-top:0.4rem;letter-spacing:0.08em;}
-
 .setup-panel{background:rgba(13,17,48,0.8);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;backdrop-filter:blur(8px);}
 .setup-panel h2{font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-bottom:1.25rem;}
-
-/* Token picker */
 .token-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:0.5rem;}
-.token-btn{
-  background:rgba(255,255,255,0.04);
-  border:1.5px solid var(--border);
-  border-radius:var(--radius);
-  padding:0.75rem 0.4rem;
-  text-align:center;
-  cursor:pointer;
-  transition:all 0.2s;
-}
+.token-btn{background:rgba(255,255,255,0.04);border:1.5px solid var(--border);border-radius:var(--radius);padding:0.75rem 0.4rem;text-align:center;cursor:pointer;transition:all 0.2s;}
 .token-btn:hover{background:rgba(255,255,255,0.08);border-color:var(--purple);}
 .token-btn.selected{background:rgba(176,108,255,0.15);border-color:var(--purple);box-shadow:0 0 12px var(--purple-glow);}
 .token-icon{font-size:1.6rem;display:block;margin-bottom:4px;}
 .token-name{font-family:'Orbitron',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;}
 .token-btn.selected .token-name{color:var(--purple);}
-
-/* Name + session inputs */
 .field{margin-bottom:1rem;}
 .field label{display:block;font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem;}
-.field input{
-  width:100%;padding:0.7rem 1rem;
-  background:rgba(255,255,255,0.05);
-  border:1px solid var(--border);
-  border-radius:8px;
-  color:var(--text);
-  font-family:'Exo 2',sans-serif;
-  font-size:1rem;font-weight:600;
-  outline:none;
-  transition:border-color 0.2s,box-shadow 0.2s;
-}
+.field input{width:100%;padding:0.7rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
 .field input:focus{border-color:var(--cyan);box-shadow:0 0 10px var(--cyan-glow);}
 .code-row{display:flex;gap:8px;}
 .code-row input{flex:1;letter-spacing:0.2em;text-transform:uppercase;}
-.btn-gen{
-  padding:0.7rem 1rem;
-  background:rgba(0,229,255,0.1);
-  border:1px solid var(--cyan);
-  border-radius:8px;
-  color:var(--cyan);
-  font-family:'Orbitron',monospace;
-  font-size:0.65rem;
-  letter-spacing:0.1em;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:background 0.2s;
-}
+.btn-gen{padding:0.7rem 1rem;background:rgba(0,229,255,0.1);border:1px solid var(--cyan);border-radius:8px;color:var(--cyan);font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.1em;cursor:pointer;white-space:nowrap;transition:background 0.2s;}
 .btn-gen:hover{background:rgba(0,229,255,0.2);}
-
-.btn-launch{
-  width:100%;padding:1rem;
-  background:linear-gradient(135deg,rgba(176,108,255,0.3),rgba(0,229,255,0.2));
-  border:1px solid var(--purple);
-  border-radius:var(--radius);
-  color:#fff;
-  font-family:'Orbitron',monospace;
-  font-size:0.9rem;font-weight:700;
-  letter-spacing:0.12em;
-  cursor:pointer;
-  transition:all 0.2s;
-  box-shadow:0 0 20px var(--purple-glow);
-}
+.btn-launch{width:100%;padding:1rem;background:linear-gradient(135deg,rgba(176,108,255,0.3),rgba(0,229,255,0.2));border:1px solid var(--purple);border-radius:var(--radius);color:#fff;font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;letter-spacing:0.12em;cursor:pointer;transition:all 0.2s;box-shadow:0 0 20px var(--purple-glow);}
 .btn-launch:hover{box-shadow:0 0 30px var(--purple-glow);transform:translateY(-1px);}
-.btn-launch:active{transform:scale(0.98);}
-
-/* Substep filter */
 .substep-row{display:flex;gap:6px;flex-wrap:wrap;}
-.substep-pill{
-  padding:5px 12px;
-  border-radius:99px;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--muted);
-  font-family:'Orbitron',monospace;
-  font-size:0.6rem;
-  letter-spacing:0.1em;
-  cursor:pointer;
-  transition:all 0.2s;
-}
+.substep-pill{padding:5px 12px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.1em;cursor:pointer;transition:all 0.2s;}
 .substep-pill.active-51{border-color:var(--purple);color:var(--purple);background:rgba(176,108,255,0.12);}
 .substep-pill.active-52{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.1);}
 .substep-pill.active-53{border-color:var(--green);color:var(--green);background:rgba(57,255,122,0.1);}
 .substep-pill.active-54,.substep-pill.active-55{border-color:var(--amber);color:var(--amber);background:rgba(255,179,0,0.1);}
 
-/* ── GAME ── */
+/* ── GAME TOP ── */
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:8px;}
-.pilot-tag{
-  display:flex;align-items:center;gap:8px;
-  background:rgba(176,108,255,0.1);
-  border:1px solid var(--purple);
-  border-radius:99px;padding:5px 14px 5px 8px;
-  font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--purple);
-}
+.pilot-tag{display:flex;align-items:center;gap:8px;background:rgba(176,108,255,0.1);border:1px solid var(--purple);border-radius:99px;padding:5px 14px 5px 8px;font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--purple);}
 .pilot-tag .t-icon{font-size:1.1rem;}
 .session-badge{font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);}
-
-/* Score tiles */
 .scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;}
-.score-tile{
-  background:rgba(13,17,48,0.7);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:0.75rem 1rem;
-  text-align:center;
-  backdrop-filter:blur(4px);
-}
+.score-tile{background:rgba(13,17,48,0.7);border:1px solid var(--border);border-radius:var(--radius);padding:0.75rem 1rem;text-align:center;backdrop-filter:blur(4px);}
 .score-tile.mine{border-color:var(--purple);box-shadow:0 0 12px var(--purple-glow);}
 .score-tile .s-name{font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);margin-bottom:4px;}
 .score-tile.mine .s-name{color:var(--purple);}
 .score-tile .s-num{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--text);}
 .score-tile.mine .s-num{color:var(--purple);}
 .score-tile .s-sub{font-size:0.7rem;color:var(--muted);}
-
-/* Trajectory path */
-.trajectory{margin-bottom:1rem;position:relative;}
+.trajectory{margin-bottom:1rem;}
 .traj-track{height:4px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;}
 .traj-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width 0.5s ease;position:relative;}
-.traj-rocket{position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:14px;filter:drop-shadow(0 0 6px var(--cyan));}
 .traj-labels{display:flex;justify-content:space-between;margin-top:4px;}
 .traj-labels span{font-family:'Orbitron',monospace;font-size:0.55rem;color:var(--muted);}
 
-/* Word card */
+/* ── WORD CARD ── */
 .orbit-label{display:inline-block;font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.15em;padding:4px 12px;border-radius:99px;margin-bottom:0.75rem;}
 .orbit-51{background:rgba(176,108,255,0.15);border:1px solid var(--purple);color:var(--purple);}
 .orbit-52{background:rgba(0,229,255,0.1);border:1px solid var(--cyan);color:var(--cyan);}
 .orbit-53{background:rgba(57,255,122,0.1);border:1px solid var(--green);color:var(--green);}
 .orbit-54,.orbit-55{background:rgba(255,179,0,0.1);border:1px solid var(--amber);color:var(--amber);}
-
-.word-card{
-  background:rgba(13,17,48,0.85);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:1.5rem;
-  text-align:center;
-  margin-bottom:1rem;
-  backdrop-filter:blur(8px);
-  position:relative;
-  overflow:hidden;
-}
-.word-card::before{
-  content:'';
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(176,108,255,0.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.word-stem{
-  font-family:'Orbitron',monospace;
-  font-size:2.4rem;font-weight:900;
-  color:#fff;
-  letter-spacing:2px;
-  line-height:1.1;
-  margin-bottom:0.5rem;
-}
+.reentry-badge{display:inline-block;font-family:'Orbitron',monospace;font-size:0.58rem;letter-spacing:0.12em;padding:3px 10px;border-radius:99px;background:rgba(255,78,106,0.15);border:1px solid var(--red);color:var(--red);margin-left:6px;}
+.word-card{background:rgba(13,17,48,0.85);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;margin-bottom:1rem;backdrop-filter:blur(8px);position:relative;overflow:hidden;}
+.word-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(176,108,255,0.08) 0%,transparent 70%);pointer-events:none;}
+.word-stem{font-family:'Orbitron',monospace;font-size:2.4rem;font-weight:900;color:#fff;letter-spacing:2px;line-height:1.1;margin-bottom:0.5rem;}
 .word-hint{font-size:0.8rem;color:var(--muted);font-style:italic;}
+.orbit-hint{display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;padding:5px 12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:99px;font-size:0.75rem;color:var(--muted);}
 
-/* Orbit hint badge */
-.orbit-hint{
-  display:inline-flex;align-items:center;gap:6px;
-  margin-top:0.75rem;
-  padding:5px 12px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid var(--border);
-  border-radius:99px;
-  font-size:0.75rem;color:var(--muted);
-}
-
-/* Choices */
+/* ── CHOICES ── */
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
-.choice-btn{
-  background:rgba(13,17,48,0.8);
-  border:1.5px solid rgba(255,255,255,0.12);
-  border-radius:var(--radius);
-  padding:0.9rem 0.5rem;
-  font-family:'Orbitron',monospace;
-  font-size:1.1rem;font-weight:700;
-  color:var(--text);
-  cursor:pointer;
-  transition:all 0.15s;
-  backdrop-filter:blur(4px);
-}
-.choice-btn:hover:not(:disabled){
-  background:rgba(176,108,255,0.12);
-  border-color:var(--purple);
-  box-shadow:0 0 14px var(--purple-glow);
-  transform:translateY(-2px);
-}
+.choice-btn{background:rgba(13,17,48,0.8);border:1.5px solid rgba(255,255,255,0.12);border-radius:var(--radius);padding:0.9rem 0.5rem;font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--text);cursor:pointer;transition:all 0.15s;backdrop-filter:blur(4px);}
+.choice-btn:hover:not(:disabled){background:rgba(176,108,255,0.12);border-color:var(--purple);box-shadow:0 0 14px var(--purple-glow);transform:translateY(-2px);}
 .choice-btn:disabled{cursor:default;}
 .choice-btn.correct{background:rgba(57,255,122,0.15);border-color:var(--green);color:var(--green);box-shadow:0 0 16px var(--green-glow);}
 .choice-btn.wrong{background:rgba(255,78,106,0.15);border-color:var(--red);color:var(--red);}
 .choice-btn.reveal{background:rgba(57,255,122,0.1);border-color:var(--green);color:var(--green);}
 
-/* Feedback */
-.feedback{
-  min-height:52px;
-  border-radius:var(--radius);
-  padding:0.75rem 1rem;
-  margin-bottom:1rem;
-  text-align:center;
-  font-size:0.85rem;
-  transition:all 0.25s;
-}
+/* ── FEEDBACK ── */
+.feedback{min-height:52px;border-radius:var(--radius);padding:0.75rem 1rem;margin-bottom:1rem;text-align:center;font-size:0.85rem;transition:all 0.25s;}
 .feedback.neutral{color:var(--muted);font-style:italic;}
 .feedback.correct{background:rgba(57,255,122,0.1);border:1px solid var(--green);color:var(--green);}
-.feedback.wrong{background:rgba(255,78,106,0.1);border:1px solid var(--red);color:#ff8a9a;}
+.feedback.wrong-fb{background:rgba(255,78,106,0.1);border:1px solid var(--red);color:#ff8a9a;}
 .feedback .rule-label{font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.1em;display:block;margin-bottom:3px;}
 
-.next-btn{
-  width:100%;padding:0.85rem;
-  background:transparent;
-  border:1px solid rgba(255,255,255,0.15);
-  border-radius:var(--radius);
-  color:var(--text);
-  font-family:'Orbitron',monospace;
-  font-size:0.75rem;letter-spacing:0.12em;
-  cursor:pointer;display:none;
-  transition:all 0.2s;
-}
+.next-btn{width:100%;padding:0.85rem;background:transparent;border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius);color:var(--text);font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.12em;cursor:pointer;display:none;transition:all 0.2s;}
 .next-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px var(--cyan-glow);}
 
+/* ── ENGINE REPAIR PANEL ── */
+#repair-panel{display:none;margin-bottom:1rem;}
+.repair-card{background:rgba(255,78,106,0.06);border:1px solid var(--red);border-radius:var(--radius);padding:1.25rem;backdrop-filter:blur(8px);}
+.repair-title{font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.18em;color:var(--red);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+
+/* Syllable scoop display */
+.scoop-display{display:flex;justify-content:center;align-items:flex-end;gap:0;margin-bottom:1rem;padding:0.5rem 0;}
+.syllable-block{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 4px;}
+.syl-marks{font-family:'Orbitron',monospace;font-size:0.65rem;color:var(--cyan);height:18px;display:flex;align-items:center;justify-content:center;gap:3px;margin-bottom:2px;}
+.syl-text{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:1px;position:relative;}
+.syl-scoop{width:100%;height:18px;position:relative;overflow:visible;}
+.syl-scoop svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;}
+.syl-type{font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.12em;margin-top:4px;}
+.syl-type.open-syl{color:var(--cyan);}
+.syl-type.closed-syl{color:var(--amber);}
+.syl-divider{font-family:'Orbitron',monospace;font-size:1.2rem;color:var(--muted);padding:0 2px;align-self:center;margin-bottom:12px;}
+
+.engine-rule{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:0.75rem;margin-bottom:1rem;font-size:0.82rem;color:var(--text);line-height:1.6;}
+.engine-rule strong{color:var(--cyan);font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.08em;display:block;margin-bottom:4px;}
+
+/* Repair type input */
+.repair-input-wrap{position:relative;margin-bottom:0.75rem;}
+.repair-input{width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1.5px solid var(--red);border-radius:8px;color:var(--text);font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;letter-spacing:0.1em;outline:none;text-align:center;transition:border-color 0.2s,box-shadow 0.2s;}
+.repair-input:focus{border-color:var(--purple);box-shadow:0 0 10px var(--purple-glow);}
+.repair-input.input-ok{border-color:var(--green);box-shadow:0 0 10px var(--green-glow);}
+.repair-input.input-err{border-color:var(--red);box-shadow:0 0 10px var(--red-glow);animation:shake 0.35s ease;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.repair-hint{font-size:0.78rem;color:var(--muted);text-align:center;min-height:20px;margin-bottom:0.75rem;}
+.repair-hint.hint-ok{color:var(--green);}
+.repair-hint.hint-err{color:var(--red);}
+.btn-repair{width:100%;padding:0.85rem;background:rgba(176,108,255,0.15);border:1px solid var(--purple);border-radius:var(--radius);color:var(--purple);font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.12em;cursor:pointer;transition:all 0.2s;}
+.btn-repair:hover{background:rgba(176,108,255,0.25);box-shadow:0 0 12px var(--purple-glow);}
+.btn-repair:disabled{opacity:0.4;cursor:default;}
+
 /* ── DONE ── */
-.done-card{
-  background:rgba(13,17,48,0.9);
-  border:1px solid var(--purple);
-  border-radius:var(--radius);
-  padding:2rem;
-  text-align:center;
-  box-shadow:0 0 30px var(--purple-glow);
-  backdrop-filter:blur(8px);
-  margin-bottom:1rem;
-}
+.done-card{background:rgba(13,17,48,0.9);border:1px solid var(--purple);border-radius:var(--radius);padding:2rem;text-align:center;box-shadow:0 0 30px var(--purple-glow);backdrop-filter:blur(8px);margin-bottom:1rem;}
 .done-title{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;color:var(--cyan);margin-bottom:0.5rem;letter-spacing:0.05em;}
 .done-score{font-family:'Orbitron',monospace;font-size:3rem;font-weight:900;color:var(--purple);line-height:1;margin:0.5rem 0;}
 .done-msg{font-size:0.9rem;color:var(--muted);margin-bottom:1.5rem;}
 .final-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem;}
-.final-tile{
-  background:rgba(255,255,255,0.04);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:1rem;
-}
+.final-tile{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;}
 .final-tile.winner{background:rgba(176,108,255,0.12);border-color:var(--purple);}
 .final-tile .f-name{font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--muted);margin-bottom:4px;}
 .final-tile.winner .f-name{color:var(--purple);}
 .final-tile .f-num{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--text);}
 .final-tile.winner .f-num{color:var(--purple);}
-
-.btn-relaunch{
-  width:100%;padding:1rem;
-  background:linear-gradient(135deg,rgba(176,108,255,0.25),rgba(0,229,255,0.15));
-  border:1px solid var(--purple);
-  border-radius:var(--radius);
-  color:#fff;
-  font-family:'Orbitron',monospace;
-  font-size:0.85rem;font-weight:700;letter-spacing:0.12em;
-  cursor:pointer;
-  box-shadow:0 0 20px var(--purple-glow);
-  transition:all 0.2s;
-}
+.btn-relaunch{width:100%;padding:1rem;background:linear-gradient(135deg,rgba(176,108,255,0.25),rgba(0,229,255,0.15));border:1px solid var(--purple);border-radius:var(--radius);color:#fff;font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:700;letter-spacing:0.12em;cursor:pointer;box-shadow:0 0 20px var(--purple-glow);transition:all 0.2s;}
 .btn-relaunch:hover{box-shadow:0 0 30px var(--purple-glow);transform:translateY(-1px);}
-
-@keyframes pulse-glow{0%,100%{box-shadow:0 0 12px var(--purple-glow)}50%{box-shadow:0 0 24px var(--purple-glow)}}
-.word-card{animation:pulse-glow 3s ease-in-out infinite;}
 
 @media(max-width:400px){
   .word-stem{font-size:1.8rem;}
   .choice-btn{font-size:0.9rem;padding:0.75rem 0.3rem;}
-  .token-grid{grid-template-columns:repeat(4,1fr);}
+  .syl-text{font-size:1.1rem;}
 }
 </style>
 </head>
 <body>
-
 <div class="stars" id="stars"></div>
-
 <div class="wrap">
 
 <!-- ═══ SETUP ═══ -->
@@ -349,35 +175,18 @@ body::before{
     <h1>Nebula-Y</h1>
     <div class="sub">Navigate the syllable nebula · Reach the y Moon</div>
   </div>
-
   <div class="setup-panel">
     <h2>Select your token</h2>
     <div class="token-grid">
-      <button class="token-btn selected" data-token="🚀" onclick="selectToken(this)">
-        <span class="token-icon">🚀</span>
-        <span class="token-name">Rocket</span>
-      </button>
-      <button class="token-btn" data-token="🛸" onclick="selectToken(this)">
-        <span class="token-icon">🛸</span>
-        <span class="token-name">Shuttle</span>
-      </button>
-      <button class="token-btn" data-token="📡" onclick="selectToken(this)">
-        <span class="token-icon">📡</span>
-        <span class="token-name">Satellite</span>
-      </button>
-      <button class="token-btn" data-token="🤖" onclick="selectToken(this)">
-        <span class="token-icon">🤖</span>
-        <span class="token-name">Rover</span>
-      </button>
+      <button class="token-btn selected" data-token="🚀" onclick="selectToken(this)"><span class="token-icon">🚀</span><span class="token-name">Rocket</span></button>
+      <button class="token-btn" data-token="🛸" onclick="selectToken(this)"><span class="token-icon">🛸</span><span class="token-name">Shuttle</span></button>
+      <button class="token-btn" data-token="📡" onclick="selectToken(this)"><span class="token-icon">📡</span><span class="token-name">Satellite</span></button>
+      <button class="token-btn" data-token="🤖" onclick="selectToken(this)"><span class="token-icon">🤖</span><span class="token-name">Rover</span></button>
     </div>
   </div>
-
   <div class="setup-panel">
     <h2>Pilot identification</h2>
-    <div class="field">
-      <label>Pilot name</label>
-      <input type="text" id="player-name" placeholder="Enter your name" maxlength="20" autocomplete="off"/>
-    </div>
+    <div class="field"><label>Pilot name</label><input type="text" id="player-name" placeholder="Enter your name" maxlength="20" autocomplete="off"/></div>
     <div class="field">
       <label>Session code — share with your co-pilot</label>
       <div class="code-row">
@@ -386,10 +195,9 @@ body::before{
       </div>
     </div>
   </div>
-
   <div class="setup-panel">
     <h2>Substep mission targets</h2>
-    <div class="substep-row" id="substep-row">
+    <div class="substep-row">
       <button class="substep-pill active-51" data-step="5.1" onclick="toggleStep(this)">5.1 /ī/ orbit</button>
       <button class="substep-pill active-52" data-step="5.2" onclick="toggleStep(this)">5.2 open</button>
       <button class="substep-pill active-53" data-step="5.3" onclick="toggleStep(this)">5.3 /ē/ + double</button>
@@ -397,7 +205,6 @@ body::before{
       <button class="substep-pill active-55" data-step="5.5" onclick="toggleStep(this)">5.5 open VCV</button>
     </div>
   </div>
-
   <button class="btn-launch" onclick="startGame()">🚀 Launch Mission</button>
 </div>
 
@@ -407,7 +214,6 @@ body::before{
     <div class="pilot-tag"><span class="t-icon" id="pilot-icon">🚀</span><span id="pilot-name-tag">Pilot</span></div>
     <div class="session-badge" id="session-badge">CODE: ——</div>
   </div>
-
   <div class="scores">
     <div class="score-tile mine">
       <div class="s-name" id="my-name-s">Me</div>
@@ -420,14 +226,16 @@ body::before{
       <div class="s-sub">their score</div>
     </div>
   </div>
-
   <div class="trajectory">
-    <div class="traj-track"><div class="traj-fill" id="traj-fill" style="width:0%"><div class="traj-rocket" id="traj-rocket">🚀</div></div></div>
+    <div class="traj-track"><div class="traj-fill" id="traj-fill" style="width:0%"></div></div>
     <div class="traj-labels"><span>Launch Pad</span><span>y Moon 🌕</span></div>
   </div>
 
   <div class="word-card">
-    <div id="orbit-label" class="orbit-label orbit-53">5.3 · /ē/ orbit</div>
+    <div>
+      <span class="orbit-label orbit-53" id="orbit-label">5.3 · /ē/ orbit</span>
+      <span class="reentry-badge" id="reentry-badge" style="display:none">↩ Re-entry</span>
+    </div>
     <div class="word-stem" id="word-stem">penny</div>
     <div class="word-hint" id="word-hint">How many syllables?</div>
     <div class="orbit-hint" id="orbit-hint">⚙️ Analyze the engine room</div>
@@ -435,6 +243,22 @@ body::before{
 
   <div class="choices" id="choices"></div>
   <div class="feedback neutral" id="feedback">Select the correctly spelled word</div>
+
+  <!-- ENGINE REPAIR PANEL -->
+  <div id="repair-panel">
+    <div class="repair-card">
+      <div class="repair-title">⚠️ Engine Damage · Repair Required</div>
+      <div class="scoop-display" id="scoop-display"></div>
+      <div class="engine-rule" id="engine-rule"></div>
+      <label style="font-family:Orbitron,monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);display:block;margin-bottom:0.5rem;">TYPE THE CORRECT SPELLING TO REPAIR</label>
+      <div class="repair-input-wrap">
+        <input class="repair-input" id="repair-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type here…"/>
+      </div>
+      <div class="repair-hint" id="repair-hint">Type the word exactly as shown above</div>
+      <button class="btn-repair" id="btn-repair" onclick="submitRepair()">ENGAGE REPAIR SEQUENCE →</button>
+    </div>
+  </div>
+
   <button class="next-btn" id="next-btn" onclick="nextWord()">NEXT WORD →</button>
 </div>
 
@@ -443,86 +267,55 @@ body::before{
   <div class="done-card">
     <div class="done-title" id="done-title">Mission Complete!</div>
     <div class="done-score" id="done-score">—</div>
-    <div class="done-msg" id="done-msg">y Moon reached</div>
+    <div class="done-msg" id="done-msg"></div>
     <div class="final-scores" id="final-scores"></div>
     <button class="btn-relaunch" onclick="relaunch()">🚀 Relaunch Mission</button>
   </div>
 </div>
 
-</div><!-- /wrap -->
-
+</div>
 <script>
-// ── Stars ──
-const starsEl = document.getElementById('stars');
-for(let i=0;i<120;i++){
-  const s=document.createElement('div');
-  s.className='star';
-  const sz=Math.random()*2+0.5;
-  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--delay:${Math.random()*5}s;opacity:${0.2+Math.random()*0.5}`;
-  starsEl.appendChild(s);
-}
+// Stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<120;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2+0.5;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--delay:${Math.random()*5}s;opacity:${0.2+Math.random()*0.5}`;starsEl.appendChild(s);}
 
-// ── Word Data ──
-const WORDS = [
-  // 5.1 — single syllable y = /ī/
-  {stem:"sh___",answer:"shy",  choices:["shy","shey","shi","shiy"],   step:"5.1",rule:"single",engine:"open",   feedback:"Single-syllable word · y makes the long /ī/ sound · /ī/ Orbit"},
-  {stem:"cr___",answer:"cry",  choices:["cry","crey","cri","criy"],   step:"5.1",rule:"single",engine:"open",   feedback:"Single-syllable word · y = long /ī/ · /ī/ Orbit"},
-  {stem:"fl___",answer:"fly",  choices:["fly","fley","fli","fliy"],   step:"5.1",rule:"single",engine:"open",   feedback:"Single-syllable word · y replaces 'i' at word end · /ī/ Orbit"},
-  {stem:"g___", answer:"go",   choices:["go","goe","gow","goo"],      step:"5.1",rule:"single",engine:"open",   feedback:"Open syllable · long /ō/ · no 'y' needed here"},
-  {stem:"m___", answer:"me",   choices:["me","mee","mey","mi"],       step:"5.1",rule:"single",engine:"open",   feedback:"Open syllable · long /ē/ spelled with 'e'"},
-  {stem:"h___", answer:"hi",   choices:["hi","hiy","hye","hy"],       step:"5.1",rule:"exception",engine:"open",feedback:"Exception! 'hi' ends in 'i' — one of the rare English words that does"},
-  {stem:"sk___",answer:"sky",  choices:["sky","skey","ski","skiy"],   step:"5.1",rule:"single",engine:"open",   feedback:"Single-syllable word · y = long /ī/ sound · /ī/ Orbit"},
-  {stem:"dr___",answer:"dry",  choices:["dry","drey","dri","driy"],   step:"5.1",rule:"single",engine:"open",   feedback:"Single-syllable word · y = long /ī/ · /ī/ Orbit"},
-
-  // 5.2 — open engine (VCV, long first vowel)
-  {stem:"rem___",   answer:"remix",   choices:["remix","remicks","remix","remyks"],    step:"5.2",rule:"open",engine:"open", feedback:"Open Engine · first syllable 're' ends in a vowel · long /ē/"},
-  {stem:"bas___",   answer:"basic",   choices:["basic","basick","basik","basiick"],    step:"5.2",rule:"open",engine:"open", feedback:"Open Engine · 'ba-' ends in vowel · long /ā/"},
-  {stem:"pil___",   answer:"pilot",   choices:["pilot","pilet","pilote","pillot"],     step:"5.2",rule:"open",engine:"open", feedback:"Open Engine · 'pi-' ends in vowel · long /ī/"},
-  {stem:"pred___",  answer:"predict", choices:["predict","predikt","predickt","prediict"],step:"5.2",rule:"open",engine:"open",feedback:"Open Engine · 'pre-' = long /ē/"},
-  {stem:"beg___",   answer:"begin",   choices:["begin","beegin","beginne","bigin"],    step:"5.2",rule:"open",engine:"open", feedback:"Open Engine · 'be-' ends in vowel · long /ē/"},
-  {stem:"rec___",   answer:"recall",  choices:["recall","recal","reecall","reccall"],  step:"5.2",rule:"open",engine:"open", feedback:"Open Engine · 're-' prefix · long /ē/"},
-
-  // 5.3 — y=/ē/, either open engine or double shield
-  {stem:"bab___",   answer:"baby",   choices:["baby","babey","babie","babbey"],   step:"5.3",rule:"open",  engine:"open",   feedback:"Open Engine · 'ba-' ends in vowel · long /ā/ · y = long /ē/ · /ē/ Orbit"},
-  {stem:"cand___",  answer:"candy",  choices:["candy","candey","candie","canndy"],step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ă/ in 'can-' · Rabbit Rule NOT triggered (already has two consonants: n+d)"},
-  {stem:"empt___",  answer:"empty",  choices:["empty","emptey","emptie","emppty"],step:"5.3",rule:"double",engine:"closed", feedback:"Closed first syllable · consonant cluster · y = long /ē/ at end"},
-  {stem:"penn___",  answer:"penny",  choices:["penny","peney","penie","pennney"], step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ĕ/ + one consonant → Rabbit Rule doubles the 'n' · pĕn/nȳ"},
-  {stem:"sill___",  answer:"silly",  choices:["silly","siley","silie","sillley"], step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ĭ/ + one consonant → Rabbit Rule doubles the 'l' · sĭl/lȳ"},
-  {stem:"pupp___",  answer:"puppy",  choices:["puppy","pupey","pupie","puppey"],  step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ŭ/ + one consonant → Rabbit Rule doubles the 'p' · pŭp/pȳ"},
-  {stem:"happ___",  answer:"happy",  choices:["happy","hapey","hapie","happey"],  step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ă/ + one consonant → Rabbit Rule doubles the 'p' · hăp/pȳ"},
-  {stem:"funn___",  answer:"funny",  choices:["funny","funey","funie","funnney"], step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ŭ/ + one consonant → Rabbit Rule · fŭn/nȳ"},
-  {stem:"jell___",  answer:"jelly",  choices:["jelly","jeley","jelie","jelley"],  step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ĕ/ + one consonant → Rabbit Rule · jĕl/lȳ"},
-  {stem:"bun___",   answer:"bunny",  choices:["bunny","buney","bunie","bunnney"], step:"5.3",rule:"double",engine:"closed", feedback:"Double Shield · short /ŭ/ → Rabbit Rule doubles the 'n' · bŭn/nȳ"},
-  {stem:"lad___",   answer:"lady",   choices:["lady","ladey","ladie","laddey"],   step:"5.3",rule:"open",  engine:"open",   feedback:"Open Engine · 'la-' ends in vowel · long /ā/ · y = long /ē/ · lā/dȳ"},
-  {stem:"pon___",   answer:"pony",   choices:["pony","poney","ponie","ponney"],   step:"5.3",rule:"open",  engine:"open",   feedback:"Open Engine · 'po-' ends in vowel · long /ō/ · y = long /ē/ · pō/nȳ"},
-  {stem:"tin___",   answer:"tiny",   choices:["tiny","tiney","tinie","tinnney"],  step:"5.3",rule:"open",  engine:"open",   feedback:"Open Engine · 'ti-' ends in vowel · long /ī/ · tī/nȳ"},
-
-  // 5.4 — advanced multisyllabic
-  {stem:"volcan___",  answer:"volcano", choices:["volcano","volcanoe","volcano","volcanno"], step:"5.4",rule:"open",engine:"open", feedback:"Open Engine · 'vol-ca-' · long /ā/ in open syllable · no doubling needed"},
-  {stem:"regulat___", answer:"regulate",choices:["regulate","regulait","regulayt","regullate"],step:"5.4",rule:"open",engine:"open",feedback:"Open Engine · long /ē/ in 're-' prefix · Open Engine configuration"},
-
-  // 5.5 — open VCV syllable
-  {stem:"awak___",    answer:"awake",  choices:["awake","awaik","awayke","awaake"],  step:"5.5",rule:"open",engine:"open", feedback:"Open Engine · VCV pattern · first syllable is open · long vowel"},
-  {stem:"sof___",     answer:"sofa",   choices:["sofa","sofah","soffa","sofea"],     step:"5.5",rule:"open",engine:"open", feedback:"Open Engine · 'so-' ends in vowel · long /ō/ in open first syllable"},
-  {stem:"extr___",    answer:"extra",  choices:["extra","extrah","extrea","extrra"], step:"5.5",rule:"open",engine:"open", feedback:"Closed first syllable · consonant cluster 'xtr' · no doubling needed"},
-  {stem:"Alask___",   answer:"Alaska", choices:["Alaska","Alaска","Alascka","Alaskka"],step:"5.5",rule:"open",engine:"open",feedback:"Open Engine · 'A-las-' · open syllable at start · long /ā/"},
-  {stem:"worr___",    answer:"worry",  choices:["worry","worrey","wory","worrrey"],  step:"5.5",rule:"double",engine:"closed",feedback:"Double Shield · short /ŭ/ + r → Rabbit Rule doubles the 'r' · wŭr/rȳ"},
-  {stem:"hurr___",    answer:"hurry",  choices:["hurry","hurrey","hury","hurrrey"],  step:"5.5",rule:"double",engine:"closed",feedback:"Double Shield · short /ŭ/ + r → Rabbit Rule · hŭr/rȳ"},
-  {stem:"carr___",    answer:"carry",  choices:["carry","carey","cary","carrey"],    step:"5.5",rule:"double",engine:"closed",feedback:"Double Shield · short /ă/ + r → Rabbit Rule doubles 'r' · căr/rȳ"},
-  {stem:"sorr___",    answer:"sorry",  choices:["sorry","sorey","sory","sorrey"],    step:"5.5",rule:"double",engine:"closed",feedback:"Double Shield · short /ŏ/ + r → Rabbit Rule · sŏr/rȳ"},
+// Word data
+const WORDS=[
+  {stem:"sh___",answer:"shy",choices:["shy","shey","shi","shiy"],step:"5.1",rule:"single",engine:"open",syllables:[{text:"shy",type:"open",vowelMark:"ī",ySound:"/ī/"}],feedback:"Single-syllable word — y makes the long /ī/ sound · /ī/ Orbit"},
+  {stem:"cr___",answer:"cry",choices:["cry","crey","cri","criy"],step:"5.1",rule:"single",engine:"open",syllables:[{text:"cry",type:"open",vowelMark:"ī",ySound:"/ī/"}],feedback:"Single-syllable word — y = long /ī/ · /ī/ Orbit"},
+  {stem:"fl___",answer:"fly",choices:["fly","fley","fli","fliy"],step:"5.1",rule:"single",engine:"open",syllables:[{text:"fly",type:"open",vowelMark:"ī",ySound:"/ī/"}],feedback:"Single-syllable word — y replaces 'i' at word end · /ī/ Orbit"},
+  {stem:"sk___",answer:"sky",choices:["sky","skey","ski","skiy"],step:"5.1",rule:"single",engine:"open",syllables:[{text:"sky",type:"open",vowelMark:"ī",ySound:"/ī/"}],feedback:"Single-syllable word — y = long /ī/ sound · /ī/ Orbit"},
+  {stem:"dr___",answer:"dry",choices:["dry","drey","dri","driy"],step:"5.1",rule:"single",engine:"open",syllables:[{text:"dry",type:"open",vowelMark:"ī",ySound:"/ī/"}],feedback:"Single-syllable word — y = long /ī/ · /ī/ Orbit"},
+  {stem:"h___",answer:"hi",choices:["hi","hiy","hye","hy"],step:"5.1",rule:"exception",engine:"open",syllables:[{text:"hi",type:"open",vowelMark:"ī",ySound:"exception"}],feedback:"Exception! 'hi' ends in 'i' — one of the rare English words that does"},
+  {stem:"bas___",answer:"basic",choices:["basic","basick","basik","basiick"],step:"5.2",rule:"open",engine:"open",syllables:[{text:"ba",type:"open",vowelMark:"ā"},{text:"sic",type:"closed",vowelMark:"ĭ"}],feedback:"Open Engine — 'ba-' ends in a vowel · long /ā/ in first syllable"},
+  {stem:"pil___",answer:"pilot",choices:["pilot","pilet","pilote","pillot"],step:"5.2",rule:"open",engine:"open",syllables:[{text:"pi",type:"open",vowelMark:"ī"},{text:"lot",type:"closed",vowelMark:"ŏ"}],feedback:"Open Engine — 'pi-' ends in vowel · long /ī/ in first syllable"},
+  {stem:"pred___",answer:"predict",choices:["predict","predikt","predickt","prediict"],step:"5.2",rule:"open",engine:"open",syllables:[{text:"pre",type:"open",vowelMark:"ē"},{text:"dict",type:"closed",vowelMark:"ĭ"}],feedback:"Open Engine — 're-' prefix · long /ē/"},
+  {stem:"beg___",answer:"begin",choices:["begin","beegin","beginne","bigin"],step:"5.2",rule:"open",engine:"open",syllables:[{text:"be",type:"open",vowelMark:"ē"},{text:"gin",type:"closed",vowelMark:"ĭ"}],feedback:"Open Engine — 'be-' ends in vowel · long /ē/"},
+  {stem:"bab___",answer:"baby",choices:["baby","babey","babie","babbey"],step:"5.3",rule:"open",engine:"open",syllables:[{text:"ba",type:"open",vowelMark:"ā"},{text:"by",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Open Engine — 'ba-' ends in vowel · long /ā/ · y = long /ē/ · bā/dȳ"},
+  {stem:"pon___",answer:"pony",choices:["pony","poney","ponie","ponney"],step:"5.3",rule:"open",engine:"open",syllables:[{text:"po",type:"open",vowelMark:"ō"},{text:"ny",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Open Engine — 'po-' ends in vowel · long /ō/ · y = long /ē/ · pō/nȳ"},
+  {stem:"lad___",answer:"lady",choices:["lady","ladey","ladie","laddey"],step:"5.3",rule:"open",engine:"open",syllables:[{text:"la",type:"open",vowelMark:"ā"},{text:"dy",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Open Engine — 'la-' ends in vowel · long /ā/ · lā/dȳ"},
+  {stem:"tin___",answer:"tiny",choices:["tiny","tiney","tinie","tinnney"],step:"5.3",rule:"open",engine:"open",syllables:[{text:"ti",type:"open",vowelMark:"ī"},{text:"ny",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Open Engine — 'ti-' ends in vowel · long /ī/ · tī/nȳ"},
+  {stem:"penn___",answer:"penny",choices:["penny","peney","penie","pennney"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"pen",type:"closed",vowelMark:"ĕ"},{text:"ny",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ĕ/ + one consonant → Rabbit Rule doubles the 'n' · pĕn/nȳ"},
+  {stem:"sill___",answer:"silly",choices:["silly","siley","silie","silley"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"sil",type:"closed",vowelMark:"ĭ"},{text:"ly",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ĭ/ + one consonant → Rabbit Rule doubles the 'l' · sĭl/lȳ"},
+  {stem:"pupp___",answer:"puppy",choices:["puppy","pupey","pupie","puppey"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"pup",type:"closed",vowelMark:"ŭ"},{text:"py",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ŭ/ + one consonant → Rabbit Rule doubles the 'p' · pŭp/pȳ"},
+  {stem:"happ___",answer:"happy",choices:["happy","hapey","hapie","happey"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"hap",type:"closed",vowelMark:"ă"},{text:"py",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ă/ + one consonant → Rabbit Rule doubles the 'p' · hăp/pȳ"},
+  {stem:"funn___",answer:"funny",choices:["funny","funey","funie","funnney"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"fun",type:"closed",vowelMark:"ŭ"},{text:"ny",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ŭ/ + one consonant → Rabbit Rule · fŭn/nȳ"},
+  {stem:"jell___",answer:"jelly",choices:["jelly","jeley","jelie","jelley"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"jel",type:"closed",vowelMark:"ĕ"},{text:"ly",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ĕ/ + one consonant → Rabbit Rule · jĕl/lȳ"},
+  {stem:"bunn___",answer:"bunny",choices:["bunny","buney","bunie","bunnney"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"bun",type:"closed",vowelMark:"ŭ"},{text:"ny",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ŭ/ → Rabbit Rule doubles the 'n' · bŭn/nȳ"},
+  {stem:"cand___",answer:"candy",choices:["candy","candey","candie","canndy"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"can",type:"closed",vowelMark:"ă"},{text:"dy",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Closed first syllable — consonant cluster 'nd' · y = long /ē/"},
+  {stem:"empt___",answer:"empty",choices:["empty","emptey","emptie","emppty"],step:"5.3",rule:"double",engine:"closed",syllables:[{text:"emp",type:"closed",vowelMark:"ĕ"},{text:"ty",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Closed first syllable — consonant cluster 'mp' · y = long /ē/ at end"},
+  {stem:"sof___",answer:"sofa",choices:["sofa","sofah","soffa","sofea"],step:"5.5",rule:"open",engine:"open",syllables:[{text:"so",type:"open",vowelMark:"ō"},{text:"fa",type:"open",vowelMark:"ă"}],feedback:"Open Engine — 'so-' ends in vowel · long /ō/ in open first syllable"},
+  {stem:"worr___",answer:"worry",choices:["worry","worrey","wory","worrrey"],step:"5.5",rule:"double",engine:"closed",syllables:[{text:"wor",type:"closed",vowelMark:"ŭ"},{text:"ry",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ŭ/ + r → Rabbit Rule doubles the 'r' · wŭr/rȳ"},
+  {stem:"hurr___",answer:"hurry",choices:["hurry","hurrey","hury","hurrrey"],step:"5.5",rule:"double",engine:"closed",syllables:[{text:"hur",type:"closed",vowelMark:"ŭ"},{text:"ry",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ŭ/ + r → Rabbit Rule · hŭr/rȳ"},
+  {stem:"carr___",answer:"carry",choices:["carry","carey","cary","carrey"],step:"5.5",rule:"double",engine:"closed",syllables:[{text:"car",type:"closed",vowelMark:"ă"},{text:"ry",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ă/ + r → Rabbit Rule doubles 'r' · căr/rȳ"},
+  {stem:"sorr___",answer:"sorry",choices:["sorry","sorey","sory","sorrey"],step:"5.5",rule:"double",engine:"closed",syllables:[{text:"sor",type:"closed",vowelMark:"ŏ"},{text:"ry",type:"open",vowelMark:"ē",ySound:"/ē/"}],feedback:"Double Shield — short /ŏ/ + r → Rabbit Rule · sŏr/rȳ"},
 ];
 
-function orbitClass(step){
-  if(step==='5.1') return 'orbit-51';
-  if(step==='5.2') return 'orbit-52';
-  if(step==='5.3') return 'orbit-53';
-  if(step==='5.4') return 'orbit-54';
-  return 'orbit-55';
-}
+function orbitClass(step){return step==='5.1'?'orbit-51':step==='5.2'?'orbit-52':step==='5.3'?'orbit-53':step==='5.4'?'orbit-54':'orbit-55';}
 function orbitLabel(step,rule){
   if(step==='5.1') return '5.1 · /ī/ orbit';
   if(step==='5.2') return '5.2 · Open Engine';
-  if(step==='5.3') return rule==='double' ? '5.3 · Double Shield' : '5.3 · Open Engine';
+  if(step==='5.3') return rule==='double'?'5.3 · Double Shield':'5.3 · Open Engine';
   if(step==='5.4') return '5.4 · Advanced';
   return '5.5 · VCV Open';
 }
@@ -533,126 +326,81 @@ function engineHint(rule,engine){
   return '🛡️ Double Shield · Rabbit Rule check';
 }
 
-function shuffle(arr){
-  const a=[...arr];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
-function seededShuffle(arr,seed){
-  const a=[...arr];let s=seed;
-  function rand(){s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/0xffffffff;}
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
-function codeToSeed(code){
-  let h=0;
-  for(const c of code.toUpperCase()) h=(Math.imul(31,h)+c.charCodeAt(0))|0;
-  return Math.abs(h);
+function buildScoopDisplay(syllables){
+  if(!syllables||!syllables.length) return '';
+  return syllables.map((s,i)=>{
+    const isOpen=s.type==='open';
+    const color=isOpen?'#00e5ff':'#ffb300';
+    const w=Math.max(48,s.text.length*22);
+    const yBadge=s.ySound?`<span style="color:var(--green);font-size:0.7rem">${s.ySound}</span>`:'';
+    const scoop=`<svg viewBox="0 0 ${w} 18" width="${w}" height="18"><path d="M4,2 Q${w/2},16 ${w-4},2" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg>`;
+    const divider=i<syllables.length-1?`<div class="syl-divider">/</div>`:'';
+    return `<div class="syllable-block">
+      <div class="syl-marks">${s.vowelMark?`<span style="color:${isOpen?'#00e5ff':'#ffb300'}">${s.vowelMark}</span>`:''}${yBadge}</div>
+      <div class="syl-text">${s.text}</div>
+      <div class="syl-scoop" style="width:${w}px">${scoop}</div>
+      <div class="syl-type ${isOpen?'open-syl':'closed-syl'}">${isOpen?'open':'closed'}</div>
+    </div>${divider}`;
+  }).join('');
 }
 
-let selectedToken='🚀', activeSteps=new Set(['5.1','5.2','5.3','5.4','5.5']);
+function buildEngineRule(item){
+  if(item.rule==='single') return `<strong>⚡ /ī/ Orbit — Single-syllable flight</strong>When 'y' ends a one-syllable word, it makes the long /ī/ sound. English words don't end in 'i' — 'y' does the job.`;
+  if(item.rule==='exception') return `<strong>⚠️ High-frequency exception</strong>This word ends in 'i' — one of the very rare exceptions in English.`;
+  if(item.engine==='open') return `<strong>🔓 Open Engine Configuration</strong>The first syllable ends in a vowel — the engine is open, making the vowel long. No doubling needed. The 'y' at the end gives the long /ē/ sound.`;
+  return `<strong>🛡️ Double Shield — Rabbit Rule triggered</strong>Short vowel + single consonant = Rabbit Rule. The consonant must be doubled to close the first syllable and keep the vowel short. Then 'y' gives the long /ē/ sound.`;
+}
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function seededShuffle(arr,seed){const a=[...arr];let s=seed;function rand(){s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/0xffffffff;}for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function codeToSeed(code){let h=0;for(const c of code.toUpperCase()) h=(Math.imul(31,h)+c.charCodeAt(0))|0;return Math.abs(h);}
+
+let selectedToken='🚀',activeSteps=new Set(['5.1','5.2','5.3','5.4','5.5']);
 let playerName='',sessionCode='',deck=[],idx=0,myScore=0,answered=false;
+let repairTarget='';
 
-function selectToken(btn){
-  document.querySelectorAll('.token-btn').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
-  selectedToken=btn.dataset.token;
-}
-
-function toggleStep(btn){
-  const s=btn.dataset.step;
-  const cls='active-'+s.replace('.','');
-  if(activeSteps.has(s)){
-    if(activeSteps.size===1) return;
-    activeSteps.delete(s);
-    btn.classList.remove(cls);
-  } else {
-    activeSteps.add(s);
-    btn.classList.add(cls);
-  }
-}
-
-function genCode(){
-  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let c='';for(let i=0;i<6;i++) c+=chars[Math.floor(Math.random()*chars.length)];
-  document.getElementById('session-input').value=c;
-}
-
+function selectToken(btn){document.querySelectorAll('.token-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');selectedToken=btn.dataset.token;}
+function toggleStep(btn){const s=btn.dataset.step;const cls='active-'+s.replace('.','');if(activeSteps.has(s)){if(activeSteps.size===1)return;activeSteps.delete(s);btn.classList.remove(cls);}else{activeSteps.add(s);btn.classList.add(cls);}}
+function genCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++) c+=chars[Math.floor(Math.random()*chars.length)];document.getElementById('session-input').value=c;}
 function SCORE_KEY(){return 'nebulay_'+sessionCode;}
-
-function saveScore(){
-  try{
-    const all=JSON.parse(localStorage.getItem(SCORE_KEY())||'{}');
-    all[playerName]={score:myScore,total:deck.length,done:idx>=deck.length};
-    localStorage.setItem(SCORE_KEY(),JSON.stringify(all));
-  }catch(e){}
-}
-
-function loadOpp(){
-  try{
-    const all=JSON.parse(localStorage.getItem(SCORE_KEY())||'{}');
-    const others=Object.entries(all).filter(([k])=>k!==playerName);
-    return others.length?others[0]:null;
-  }catch(e){return null;}
-}
-
-function updateOpp(){
-  const opp=loadOpp();
-  if(opp){
-    document.getElementById('opp-name-s').textContent=opp[0];
-    document.getElementById('opp-score').textContent=opp[1].score;
-  }
-}
+function saveScore(){try{const all=JSON.parse(localStorage.getItem(SCORE_KEY())||'{}');all[playerName]={score:myScore,total:deck.length,done:idx>=deck.length};localStorage.setItem(SCORE_KEY(),JSON.stringify(all));}catch(e){}}
+function loadOpp(){try{const all=JSON.parse(localStorage.getItem(SCORE_KEY())||'{}');const others=Object.entries(all).filter(([k])=>k!==playerName);return others.length?others[0]:null;}catch(e){return null;}}
+function updateOpp(){const opp=loadOpp();if(opp){document.getElementById('opp-name-s').textContent=opp[0];document.getElementById('opp-score').textContent=opp[1].score;}}
 
 function startGame(){
   playerName=document.getElementById('player-name').value.trim()||'Pilot';
   sessionCode=document.getElementById('session-input').value.trim().toUpperCase()||'OPEN';
-
   const filtered=WORDS.filter(w=>activeSteps.has(w.step));
   const seed=codeToSeed(sessionCode);
   deck=seededShuffle(filtered,seed).slice(0,15);
-
   myScore=0;idx=0;answered=false;
-
   document.getElementById('pilot-icon').textContent=selectedToken;
   document.getElementById('pilot-name-tag').textContent=playerName;
   document.getElementById('session-badge').textContent='CODE: '+sessionCode;
   document.getElementById('my-name-s').textContent=playerName;
-  document.getElementById('traj-rocket').textContent=selectedToken;
-
   document.getElementById('setup-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
-
-  updateOpp();
-  renderWord();
+  updateOpp();renderWord();
 }
 
 function renderWord(){
   if(idx>=deck.length){showDone();return;}
   const item=deck[idx];
   answered=false;
-
-  const pct=idx/deck.length*100;
-  document.getElementById('traj-fill').style.width=pct+'%';
-
+  document.getElementById('traj-fill').style.width=(idx/deck.length*100)+'%';
   const lbl=document.getElementById('orbit-label');
   lbl.textContent=orbitLabel(item.step,item.rule);
   lbl.className='orbit-label '+orbitClass(item.step);
-
+  const rb=document.getElementById('reentry-badge');
+  rb.style.display=item.isReentry?'inline-block':'none';
   document.getElementById('word-stem').textContent=item.stem;
-  document.getElementById('word-hint').textContent=
-    item.step==='5.1'?'One-syllable word · what sound does y make?':
-    'Count the syllables · analyze the engine room';
+  document.getElementById('word-hint').textContent=item.step==='5.1'?'One-syllable word · what sound does y make?':'Count the syllables · analyze the engine room';
   document.getElementById('orbit-hint').textContent=engineHint(item.rule,item.engine);
-
   const shuffled=shuffle(item.choices);
-  document.getElementById('choices').innerHTML=shuffled.map(c=>
-    `<button class="choice-btn" onclick="pick(this,'${c}','${item.answer}')">${c}</button>`
-  ).join('');
-
-  const fb=document.getElementById('feedback');
-  fb.textContent='Select the correctly spelled word';
-  fb.className='feedback neutral';
+  document.getElementById('choices').innerHTML=shuffled.map(c=>`<button class="choice-btn" onclick="pick(this,'${c}','${item.answer}')">${c}</button>`).join('');
+  document.getElementById('feedback').textContent='Select the correctly spelled word';
+  document.getElementById('feedback').className='feedback neutral';
+  document.getElementById('repair-panel').style.display='none';
   document.getElementById('next-btn').style.display='none';
   updateOpp();
 }
@@ -661,24 +409,85 @@ function pick(btn,choice,answer){
   if(answered) return;
   answered=true;
   const item=deck[idx];
-  document.querySelectorAll('.choice-btn').forEach(b=>{
-    b.disabled=true;
-    if(b.textContent===answer) b.classList.add('reveal');
-  });
+  document.querySelectorAll('.choice-btn').forEach(b=>{b.disabled=true;if(b.textContent===answer) b.classList.add('reveal');});
   const fb=document.getElementById('feedback');
   if(choice===answer){
     btn.classList.remove('reveal');btn.classList.add('correct');
-    myScore++;
-    document.getElementById('my-score').textContent=myScore;
-    fb.innerHTML=`<span class="rule-label">✓ Correct · ${orbitLabel(item.step,item.rule)}</span>${item.feedback}`;
+    if(!item.isReentry) myScore++;
+    else myScore+=0.5; // partial credit on re-entry
+    document.getElementById('my-score').textContent=Math.round(myScore);
+    fb.innerHTML=`<span class="rule-label">✓ ${item.isReentry?'Re-entry successful! (+0.5)':'Correct!'} · ${orbitLabel(item.step,item.rule)}</span>${item.feedback}`;
     fb.className='feedback correct';
+    document.getElementById('repair-panel').style.display='none';
+    document.getElementById('next-btn').style.display='block';
+    saveScore();
   } else {
     btn.classList.add('wrong');
-    fb.innerHTML=`<span class="rule-label">✗ Correct answer: "${answer}"</span>${item.feedback}`;
-    fb.className='feedback wrong';
+    fb.innerHTML=`<span class="rule-label">✗ Engine damage! Correct spelling: "${answer}"</span>${item.feedback}`;
+    fb.className='feedback wrong-fb';
+    showRepairPanel(item);
+    // Re-insert word 2-3 positions ahead
+    if(!item.isReentry){
+      const clone={...item,isReentry:true};
+      const insertAt=Math.min(idx+2+Math.floor(Math.random()*2),deck.length);
+      deck.splice(insertAt,0,clone);
+    }
   }
-  saveScore();
-  document.getElementById('next-btn').style.display='block';
+}
+
+function showRepairPanel(item){
+  repairTarget=item.answer;
+  document.getElementById('scoop-display').innerHTML=buildScoopDisplay(item.syllables);
+  document.getElementById('engine-rule').innerHTML=buildEngineRule(item);
+  const inp=document.getElementById('repair-input');
+  inp.value='';
+  inp.className='repair-input';
+  document.getElementById('repair-hint').textContent='Type the word exactly as shown above';
+  document.getElementById('repair-hint').className='repair-hint';
+  document.getElementById('btn-repair').disabled=false;
+  document.getElementById('repair-panel').style.display='block';
+  setTimeout(()=>inp.focus(),100);
+}
+
+// Live validation as they type
+document.addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('repair-input');
+  if(inp){
+    inp.addEventListener('input',()=>{
+      const val=inp.value.trim().toLowerCase();
+      const target=repairTarget.toLowerCase();
+      const hint=document.getElementById('repair-hint');
+      if(!val){inp.className='repair-input';hint.textContent='Type the word exactly as shown above';hint.className='repair-hint';return;}
+      if(target.startsWith(val)){
+        inp.className='repair-input';
+        const remaining=target.slice(val.length);
+        hint.textContent=remaining?`Keep going… ${remaining.length} letter${remaining.length>1?'s':''} to go`:'Looking good — hit Engage!';
+        hint.className='repair-hint hint-ok';
+      } else {
+        hint.textContent='Check your spelling — look at the syllable breakdown above';
+        hint.className='repair-hint hint-err';
+      }
+    });
+    inp.addEventListener('keydown',(e)=>{if(e.key==='Enter') submitRepair();});
+  }
+});
+
+function submitRepair(){
+  const inp=document.getElementById('repair-input');
+  const val=inp.value.trim().toLowerCase();
+  const hint=document.getElementById('repair-hint');
+  if(val===repairTarget.toLowerCase()){
+    inp.className='repair-input input-ok';
+    hint.textContent='✓ Engine repaired! Word will return for another attempt.';
+    hint.className='repair-hint hint-ok';
+    document.getElementById('btn-repair').disabled=true;
+    document.getElementById('next-btn').style.display='block';
+  } else {
+    inp.className='repair-input input-err';
+    hint.textContent=`Not quite — the correct spelling is "${repairTarget}". Try again.`;
+    hint.className='repair-hint hint-err';
+    setTimeout(()=>{inp.className='repair-input';},400);
+  }
 }
 
 function nextWord(){idx++;renderWord();}
@@ -688,28 +497,17 @@ function showDone(){
   saveScore();
   document.getElementById('game-screen').classList.remove('active');
   document.getElementById('done-screen').classList.add('active');
-
-  const pct=Math.round(myScore/deck.length*100);
-  document.getElementById('done-title').textContent=
-    pct>=90?'🌕 y Moon Reached!':pct>=70?'🚀 Great Flight!':'📡 Keep Training, Pilot';
-  document.getElementById('done-score').textContent=myScore+' / '+deck.length;
-  document.getElementById('done-msg').textContent=
-    pct>=80?'Outstanding phonetic navigation!':'Review the orbit rules and relaunch.';
-
+  const base=deck.filter(w=>!w.isReentry).length;
+  const pct=Math.round(myScore/base*100);
+  document.getElementById('done-title').textContent=pct>=90?'🌕 y Moon Reached!':pct>=70?'🚀 Great Flight!':'📡 Keep Training, Pilot';
+  document.getElementById('done-score').textContent=Math.round(myScore)+' / '+base;
+  document.getElementById('done-msg').textContent=pct>=80?'Outstanding phonetic navigation!':'Review the orbit rules and relaunch.';
   try{
     const all=JSON.parse(localStorage.getItem(SCORE_KEY())||'{}');
     const players=Object.entries(all).sort((a,b)=>b[1].score-a[1].score);
     const fs=document.getElementById('final-scores');
-    if(players.length<2){
-      fs.innerHTML='<p style="grid-column:1/-1;color:var(--muted);font-size:0.8rem;font-family:Orbitron,monospace;letter-spacing:0.08em">Waiting for co-pilot to finish…</p>';
-    } else {
-      fs.innerHTML=players.map(([name,data],i)=>`
-        <div class="final-tile ${i===0?'winner':''}">
-          ${i===0?'<div style="font-size:1.1rem">👑</div>':''}
-          <div class="f-name">${name}</div>
-          <div class="f-num">${data.score}/${data.total}</div>
-        </div>`).join('');
-    }
+    if(players.length<2){fs.innerHTML='<p style="grid-column:1/-1;color:var(--muted);font-size:0.8rem;font-family:Orbitron,monospace;letter-spacing:0.08em">Waiting for co-pilot to finish…</p>';}
+    else{fs.innerHTML=players.map(([name,data],i)=>`<div class="final-tile ${i===0?'winner':''}"><div style="font-size:1rem">${i===0?'👑':''}</div><div class="f-name">${name}</div><div class="f-num">${Math.round(data.score)}/${data.total}</div></div>`).join('');}
   }catch(e){}
 }
 
@@ -720,7 +518,8 @@ function relaunch(){
   myScore=0;idx=0;answered=false;
   document.getElementById('my-score').textContent='0';
   document.getElementById('opp-score').textContent='—';
-  deck=shuffle(deck);
+  const filtered=WORDS.filter(w=>activeSteps.has(w.step));
+  deck=shuffle(filtered).slice(0,15);
   renderWord();
 }
 
