@@ -425,6 +425,7 @@ function pick(btn,choice,answer){
     btn.classList.add('wrong');
     fb.innerHTML=`<span class="rule-label">✗ Engine damage! Correct spelling: "${answer}"</span>${item.feedback}`;
     fb.className='feedback wrong-fb';
+    document.getElementById('next-btn').style.display='none';
     showRepairPanel(item);
     // Re-insert word 2-3 positions ahead
     if(!item.isReentry){
@@ -449,28 +450,27 @@ function showRepairPanel(item){
   setTimeout(()=>inp.focus(),100);
 }
 
-// Live validation as they type
-document.addEventListener('DOMContentLoaded',()=>{
+// Live validation as they type — attached directly, DOMContentLoaded already fired
+(function attachRepairListeners(){
   const inp=document.getElementById('repair-input');
-  if(inp){
-    inp.addEventListener('input',()=>{
-      const val=inp.value.trim().toLowerCase();
-      const target=repairTarget.toLowerCase();
-      const hint=document.getElementById('repair-hint');
-      if(!val){inp.className='repair-input';hint.textContent='Type the word exactly as shown above';hint.className='repair-hint';return;}
-      if(target.startsWith(val)){
-        inp.className='repair-input';
-        const remaining=target.slice(val.length);
-        hint.textContent=remaining?`Keep going… ${remaining.length} letter${remaining.length>1?'s':''} to go`:'Looking good — hit Engage!';
-        hint.className='repair-hint hint-ok';
-      } else {
-        hint.textContent='Check your spelling — look at the syllable breakdown above';
-        hint.className='repair-hint hint-err';
-      }
-    });
-    inp.addEventListener('keydown',(e)=>{if(e.key==='Enter') submitRepair();});
-  }
-});
+  if(!inp) return;
+  inp.addEventListener('input',()=>{
+    const val=inp.value.trim().toLowerCase();
+    const target=repairTarget.toLowerCase();
+    const hint=document.getElementById('repair-hint');
+    if(!val){inp.className='repair-input';hint.textContent='Type the word exactly as shown above';hint.className='repair-hint';return;}
+    if(target.startsWith(val)){
+      inp.className='repair-input';
+      const remaining=target.slice(val.length);
+      hint.textContent=remaining?`Keep going… ${remaining.length} letter${remaining.length>1?'s':''} to go`:'Looking good — hit Engage!';
+      hint.className='repair-hint hint-ok';
+    } else {
+      hint.textContent='Check your spelling — look at the syllable breakdown above';
+      hint.className='repair-hint hint-err';
+    }
+  });
+  inp.addEventListener('keydown',(e)=>{if(e.key==='Enter') submitRepair();});
+})();
 
 function submitRepair(){
   const inp=document.getElementById('repair-input');
