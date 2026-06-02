@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spelling Showdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0f4ff;
+    --surface: #ffffff;
+    --surface2: #f7f9ff;
+    --border: #dde3f5;
+    --text: #1a1d2e;
+    --muted: #6b7280;
+    --purple: #6c5ce7;
+    --purple-light: #ede9ff;
+    --purple-dark: #4a3cbf;
+    --teal: #00b894;
+    --teal-light: #d4f5ed;
+    --red: #e74c3c;
+    --red-light: #fdecea;
+    --amber: #f59e0b;
+    --amber-light: #fef3c7;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  h1, h2, h3, .big { font-family: 'Nunito', sans-serif; }
+
+  /* Setup screen */
+  #setup-screen {
+    max-width: 480px;
+    margin: 3rem auto;
+    text-align: center;
+  }
+
+  .logo {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--purple);
+    margin-bottom: 0.25rem;
+  }
+
+  .logo span { color: var(--text); }
+
+  .tagline {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .setup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+
+  .setup-card h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--text);
+  }
+
+  .name-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .name-input label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .name-input input {
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface2);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .name-input input:focus { border-color: var(--purple); }
+
+  .session-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+
+  .session-row input {
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--surface2);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .session-row input:focus { border-color: var(--purple); }
+
+  .btn-gen {
+    padding: 0.65rem 1rem;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+
+  .btn-gen:hover { background: #ddd6ff; }
+
+  .session-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 1rem;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn-start:hover { background: var(--purple-dark); }
+  .btn-start:active { transform: scale(0.98); }
+
+  /* Game screen */
+  #game-screen { display: none; max-width: 560px; margin: 0 auto; }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+  }
+
+  .player-badge {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.4rem 0.9rem;
+    border-radius: 99px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+  }
+
+  .session-code {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Scoreboard */
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .score-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    text-align: center;
+  }
+
+  .score-tile.me { border-color: var(--purple); background: var(--purple-light); }
+
+  .score-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .score-tile.me .score-name { color: var(--purple-dark); }
+
+  .score-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .score-tile.me .score-num { color: var(--purple-dark); }
+
+  .score-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Progress */
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* Word card */
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .rule-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 0.85rem;
+  }
+
+  .rule-vccv { background: var(--purple-light); color: var(--purple-dark); }
+  .rule-y    { background: var(--teal-light);   color: #00695c; }
+
+  .word-stem {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .word-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* Choices */
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .choice-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 0.5rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.08s;
+  }
+
+  .choice-btn:hover:not(:disabled) { background: var(--surface2); border-color: var(--purple); transform: translateY(-1px); }
+  .choice-btn:disabled { cursor: default; }
+  .choice-btn.correct { background: var(--teal-light); border-color: var(--teal); color: #00695c; }
+  .choice-btn.wrong   { background: var(--red-light);  border-color: var(--red);  color: #b71c1c; }
+  .choice-btn.reveal  { background: var(--teal-light); border-color: var(--teal); color: #00695c; }
+
+  /* Feedback */
+  .feedback {
+    min-height: 44px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+  }
+
+  .feedback.correct { background: var(--teal-light); color: #00695c; }
+  .feedback.wrong   { background: var(--red-light);  color: #b71c1c; }
+  .feedback.neutral { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+
+  .next-btn {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: none;
+    transition: background 0.15s;
+  }
+
+  .next-btn:hover { background: var(--surface2); border-color: var(--purple); }
+
+  /* Done screen */
+  #done-screen {
+    display: none;
+    max-width: 480px;
+    margin: 2rem auto;
+    text-align: center;
+  }
+
+  .done-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .done-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+
+  .done-score {
+    font-family: 'Nunito', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--purple);
+    line-height: 1;
+    margin: 0.5rem 0;
+  }
+
+  .done-msg { font-size: 1rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+  .final-scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .final-tile {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  .final-tile.winner { background: var(--purple-light); border-color: var(--purple); }
+
+  .final-tile .name { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .final-tile.winner .name { color: var(--purple-dark); }
+  .final-tile .num { font-family: 'Nunito', sans-serif; font-size: 2rem; font-weight: 800; color: var(--text); }
+  .final-tile.winner .num { color: var(--purple-dark); }
+  .final-tile .crown { font-size: 1.1rem; }
+
+  .btn-again {
+    width: 100%;
+    padding: 1rem;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-again:hover { background: var(--purple-dark); }
+
+  @media (max-width: 420px) {
+    .word-stem { font-size: 2rem; }
+    .choice-btn { font-size: 1.05rem; padding: 0.75rem 0.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<div id="setup-screen">
+  <div class="logo">Spelling <span>Showdown</span></div>
+  <p class="tagline">A two-player spelling challenge</p>
+
+  <div class="setup-card">
+    <h2>Your name</h2>
+    <div class="name-input">
+      <input type="text" id="player-name" placeholder="Enter your name" maxlength="20" autocomplete="off" />
+    </div>
+
+    <h2>Session code</h2>
+    <div class="session-row">
+      <input type="text" id="session-input" placeholder="e.g. STAR42" maxlength="8" autocomplete="off" />
+      <button class="btn-gen" onclick="genCode()">Generate</button>
+    </div>
+    <p class="session-hint">Share the same code with the other player so you play the same word set.</p>
+  </div>
+
+  <button class="btn-start" onclick="startGame()">Start game →</button>
+</div>
+
+<!-- GAME -->
+<div id="game-screen">
+  <div class="top-bar">
+    <div class="player-badge" id="player-badge">You</div>
+    <div class="session-code" id="session-display"></div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-tile me">
+      <div class="score-name" id="my-name-label">Me</div>
+      <div class="score-num" id="my-score">0</div>
+      <div class="score-sub">my score</div>
+    </div>
+    <div class="score-tile">
+      <div class="score-name" id="opp-name-label">Opponent</div>
+      <div class="score-num" id="opp-score">—</div>
+      <div class="score-sub">their score</div>
+    </div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+  <div class="word-card">
+    <div class="rule-pill" id="rule-pill"></div>
+    <div class="word-stem" id="word-stem"></div>
+    <div class="word-hint" id="word-hint"></div>
+  </div>
+
+  <div class="choices" id="choices"></div>
+  <div class="feedback neutral" id="feedback">Pick the correctly spelled word</div>
+  <button class="next-btn" id="next-btn" onclick="nextWord()">Next word →</button>
+</div>
+
+<!-- DONE -->
+<div id="done-screen">
+  <div class="done-card">
+    <div class="done-title" id="done-title">Round complete!</div>
+    <div class="done-score" id="done-score"></div>
+    <div class="done-msg" id="done-msg"></div>
+    <div class="final-scores" id="final-scores"></div>
+    <button class="btn-again" onclick="playAgain()">Play again →</button>
+  </div>
+</div>
+
+<script>
+const ALL_ITEMS = [
+  { stem: "hap___",   answer: "happy",   choices: ["happy","hapey","hapy","happey"],    rule: "vccv", hint: "VCCV: double or not?" },
+  { stem: "penn___",  answer: "penny",   choices: ["penny","penney","peny","pennney"],  rule: "vccv", hint: "Short vowel before -y ending" },
+  { stem: "funn___",  answer: "funny",   choices: ["funny","funney","funy","funnney"],  rule: "vccv", hint: "Short /u/ before the suffix" },
+  { stem: "bunn___",  answer: "bunny",   choices: ["bunny","buney","buny","bunnney"],   rule: "vccv", hint: "One syllable base + suffix" },
+  { stem: "sunn___",  answer: "sunny",   choices: ["sunny","sunney","suny","sunni"],    rule: "vccv", hint: "Short /u/ in closed syllable" },
+  { stem: "jell___",  answer: "jelly",   choices: ["jelly","jelley","jely","jellie"],   rule: "vccv", hint: "Double consonant clue?" },
+  { stem: "bell___",  answer: "belly",   choices: ["belly","beley","bely","belley"],    rule: "vccv", hint: "Think: sell → selling" },
+  { stem: "pupp___",  answer: "puppy",   choices: ["puppy","pupey","pupy","puppey"],    rule: "vccv", hint: "Short vowel + doubled consonant" },
+  { stem: "kitt___",  answer: "kitty",   choices: ["kitty","kitey","kity","kittey"],    rule: "vccv", hint: "Short /i/ — what does that mean?" },
+  { stem: "mudd___",  answer: "muddy",   choices: ["muddy","mudey","mudy","muddey"],    rule: "vccv", hint: "Short /u/ before -y" },
+  { stem: "fift___",  answer: "fifty",   choices: ["fifty","fiftey","fiftty","fify"],   rule: "y", hint: "Number ending — y or ey?" },
+  { stem: "sixt___",  answer: "sixty",   choices: ["sixty","sixtey","sixtty","sixti"],  rule: "y", hint: "Number ending — y or ey?" },
+  { stem: "part___",  answer: "party",   choices: ["party","partey","partty","parti"],  rule: "y", hint: "Ends in consonant — y or ey?" },
+  { stem: "cand___",  answer: "candy",   choices: ["candy","candey","cady","canddy"],   rule: "y", hint: "Ends in consonant — y or ey?" },
+  { stem: "lad___",   answer: "lady",    choices: ["lady","ladey","laddy","ladie"],     rule: "y", hint: "VCV pattern — what ending?" },
+  { stem: "empt___",  answer: "empty",   choices: ["empty","emptey","emptty","empti"],  rule: "y", hint: "Consonant cluster before ending" },
+  { stem: "graf___",  answer: "gravy",   choices: ["gravy","gravey","gravvy","gravi"],  rule: "y", hint: "Long vowel before ending" },
+  { stem: "grav___",  answer: "gravy",   choices: ["gravy","gravey","gravvy","gravi"],  rule: "y", hint: "Long vowel before ending" },
+  { stem: "dais___",  answer: "daisy",   choices: ["daisy","daisey","daissy","daisi"],  rule: "y", hint: "Vowel team before -y" },
+  { stem: "hurr___",  answer: "hurry",   choices: ["hurry","hurrey","hury","hurrrey"],  rule: "vccv", hint: "Short /u/ + r — double?" },
+  { stem: "worr___",  answer: "worry",   choices: ["worry","worrey","wory","worrrey"],  rule: "vccv", hint: "Short vowel before -y" },
+  { stem: "carr___",  answer: "carry",   choices: ["carry","carey","cary","carrey"],    rule: "vccv", hint: "Short /a/ + r — double?" },
+  { stem: "merr___",  answer: "merry",   choices: ["merry","merey","mery","merrey"],    rule: "vccv", hint: "Short /e/ + r — double?" },
+  { stem: "sorr___",  answer: "sorry",   choices: ["sorry","sorey","sory","sorrey"],    rule: "vccv", hint: "Short /o/ + r — double?" },
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function seededShuffle(arr, seed) {
+  const a = [...arr];
+  let s = seed;
+  function rand() {
+    s = (s * 1664525 + 1013904223) & 0xffffffff;
+    return (s >>> 0) / 0xffffffff;
+  }
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function codeToSeed(code) {
+  let h = 0;
+  for (const c of code.toUpperCase()) h = (Math.imul(31, h) + c.charCodeAt(0)) | 0;
+  return Math.abs(h);
+}
+
+function genCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  document.getElementById('session-input').value = code;
+}
+
+let playerName = '', sessionCode = '', deck = [], idx = 0, myScore = 0, answered = false;
+
+const SCORE_KEY = () => `spelling_showdown_${sessionCode}`;
+
+function saveScore() {
+  try {
+    const all = JSON.parse(localStorage.getItem(SCORE_KEY()) || '{}');
+    all[playerName] = { score: myScore, total: deck.length, done: idx >= deck.length };
+    localStorage.setItem(SCORE_KEY(), JSON.stringify(all));
+  } catch(e) {}
+}
+
+function loadOppScore() {
+  try {
+    const all = JSON.parse(localStorage.getItem(SCORE_KEY()) || '{}');
+    const others = Object.entries(all).filter(([k]) => k !== playerName);
+    if (!others.length) return null;
+    return others[0];
+  } catch(e) { return null; }
+}
+
+function updateOppDisplay() {
+  const opp = loadOppScore();
+  if (opp) {
+    document.getElementById('opp-name-label').textContent = opp[0];
+    document.getElementById('opp-score').textContent = opp[1].score;
+  }
+}
+
+function startGame() {
+  playerName = document.getElementById('player-name').value.trim() || 'Player';
+  sessionCode = document.getElementById('session-input').value.trim().toUpperCase() || 'OPEN';
+  if (!sessionCode) { alert('Please enter or generate a session code first.'); return; }
+
+  const seed = codeToSeed(sessionCode);
+  deck = seededShuffle(ALL_ITEMS, seed).slice(0, 15);
+
+  myScore = 0; idx = 0; answered = false;
+
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+  document.getElementById('player-badge').textContent = playerName;
+  document.getElementById('session-display').textContent = 'Code: ' + sessionCode;
+  document.getElementById('my-name-label').textContent = playerName;
+
+  updateOppDisplay();
+  renderWord();
+}
+
+function renderWord() {
+  if (idx >= deck.length) { showDone(); return; }
+  const item = deck[idx];
+  answered = false;
+
+  document.getElementById('progress-fill').style.width = (idx / deck.length * 100) + '%';
+  document.getElementById('rule-pill').textContent = item.rule === 'vccv' ? 'doubling' : 'y ending';
+  document.getElementById('rule-pill').className = 'rule-pill ' + (item.rule === 'vccv' ? 'rule-vccv' : 'rule-y');
+  document.getElementById('word-stem').textContent = item.stem;
+  document.getElementById('word-hint').textContent = item.hint;
+
+  const shuffled = shuffle(item.choices);
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = shuffled.map(c =>
+    `<button class="choice-btn" onclick="pick(this,'${c}','${item.answer}')">${c}</button>`
+  ).join('');
+
+  const fb = document.getElementById('feedback');
+  fb.textContent = 'Pick the correctly spelled word';
+  fb.className = 'feedback neutral';
+  document.getElementById('next-btn').style.display = 'none';
+
+  updateOppDisplay();
+}
+
+function pick(btn, choice, answer) {
+  if (answered) return;
+  answered = true;
+
+  document.querySelectorAll('.choice-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === answer) b.classList.add('reveal');
+  });
+
+  const fb = document.getElementById('feedback');
+  if (choice === answer) {
+    btn.classList.remove('reveal');
+    btn.classList.add('correct');
+    myScore++;
+    document.getElementById('my-score').textContent = myScore;
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback correct';
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = `The correct spelling is "${answer}"`;
+    fb.className = 'feedback wrong';
+  }
+
+  saveScore();
+  document.getElementById('next-btn').style.display = 'block';
+}
+
+function nextWord() {
+  idx++;
+  renderWord();
+}
+
+function showDone() {
+  document.getElementById('progress-fill').style.width = '100%';
+  saveScore();
+
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('done-screen').style.display = 'block';
+
+  const pct = Math.round(myScore / deck.length * 100);
+  document.getElementById('done-score').textContent = myScore + ' / ' + deck.length;
+  document.getElementById('done-title').textContent = pct >= 90 ? '🎉 Excellent!' : pct >= 70 ? '👍 Nice work!' : 'Keep practicing!';
+  document.getElementById('done-msg').textContent = pct >= 80 ? 'Great spelling!' : 'Review the tricky ones and try again.';
+
+  updateFinalScores();
+}
+
+function updateFinalScores() {
+  try {
+    const all = JSON.parse(localStorage.getItem(SCORE_KEY()) || '{}');
+    const players = Object.entries(all).sort((a, b) => b[1].score - a[1].score);
+    const container = document.getElementById('final-scores');
+    if (players.length < 2) {
+      container.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:0.9rem">Waiting for the other player to finish…</p>';
+      return;
+    }
+    container.innerHTML = players.map(([name, data], i) => `
+      <div class="final-tile ${i === 0 ? 'winner' : ''}">
+        ${i === 0 ? '<div class="crown">👑</div>' : ''}
+        <div class="name">${name}</div>
+        <div class="num">${data.score} / ${data.total}</div>
+      </div>
+    `).join('');
+  } catch(e) {}
+}
+
+function playAgain() {
+  try { localStorage.removeItem(SCORE_KEY()); } catch(e) {}
+  document.getElementById('done-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+  myScore = 0; idx = 0; answered = false;
+  document.getElementById('my-score').textContent = '0';
+  document.getElementById('opp-score').textContent = '—';
+  renderWord();
+}
+
+genCode();
+</script>
+</body>
+</html>
